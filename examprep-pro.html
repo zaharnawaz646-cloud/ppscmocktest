@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamPrep Pro — FPSC, PPSC, NTS & Competitive Exam Preparation</title>
+<meta name="description" content="Pakistan's #1 exam prep platform. 50,000+ MCQs from 2002–2026, AI paper generator, mock tests with FPSC-style negative marking, and performance analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep: #0F172A;
+    --navy: #1E293B;
+    --royal: #2563EB;
+    --royal-light: #3B82F6;
+    --royal-dark: #1D4ED8;
+    --gold: #F59E0B;
+    --gold-light: #FCD34D;
+    --success: #10B981;
+    --success-light: #34D399;
+    --danger: #EF4444;
+    --white: #FFFFFF;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1E293B;
+    --gray-900: #0F172A;
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-blue: 0 4px 24px rgba(37,99,235,0.25);
+    --shadow-gold: 0 4px 24px rgba(245,158,11,0.30);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-100); }
+  ::-webkit-scrollbar-thumb { background: var(--royal); border-radius: 3px; }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--gray-200);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    box-shadow: var(--shadow-md);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700;
+    color: var(--deep); text-decoration: none;
+  }
+  .brand-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-blue);
+  }
+  .brand-icon svg { width: 20px; height: 20px; fill: white; }
+  .brand-text span { color: var(--royal); }
+  .brand-dot { display: inline-block; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-left: 2px; vertical-align: middle; }
+  .nav-links {
+    display: flex; align-items: center; gap: 0.25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    display: block; padding: 6px 14px;
+    font-size: 14px; font-weight: 500;
+    color: var(--gray-600); text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--royal); background: rgba(37,99,235,0.07); }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+  .btn-nav-login {
+    padding: 8px 18px; font-size: 14px; font-weight: 500;
+    border: 1.5px solid var(--gray-200); border-radius: var(--radius-md);
+    background: transparent; color: var(--gray-700); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-nav-login:hover { border-color: var(--royal); color: var(--royal); }
+  .btn-nav-register {
+    padding: 8px 18px; font-size: 14px; font-weight: 600;
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    color: white; border: none; border-radius: var(--radius-md);
+    cursor: pointer; box-shadow: var(--shadow-blue);
+    transition: all 0.2s;
+  }
+  .btn-nav-register:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(37,99,235,0.35); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; color: var(--gray-700); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 120px 1.5rem 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(37,99,235,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(245,158,11,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 10%, rgba(16,185,129,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(37,99,235,0.15);
+    border: 1px solid rgba(37,99,235,0.3);
+    color: #93C5FD; border-radius: var(--radius-full);
+    padding: 6px 16px; font-size: 13px; font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.6s ease both;
+  }
+  .hero-badge-pulse {
+    width: 7px; height: 7px; border-radius: 50%; background: #60A5FA;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(96,165,250,0.4); }
+    50% { opacity: 0.8; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(96,165,250,0); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 800; line-height: 1.1;
+    color: var(--white); margin-bottom: 1.25rem;
+    animation: fadeInUp 0.7s 0.1s ease both;
+  }
+  .hero-blue { color: #60A5FA; }
+  .hero-gold { color: var(--gold); }
+  .hero-desc {
+    font-size: 17px; color: #94A3B8; line-height: 1.75;
+    margin-bottom: 2rem; max-width: 480px;
+    animation: fadeInUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    animation: fadeInUp 0.7s 0.3s ease both;
+  }
+  .btn-hero-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    color: white; border: none; border-radius: var(--radius-md);
+    cursor: pointer; box-shadow: var(--shadow-blue);
+    transition: all 0.2s;
+  }
+  .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,99,235,0.45); }
+  .btn-hero-gold {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    background: linear-gradient(135deg, var(--gold), #D97706);
+    color: var(--deep); border: none; border-radius: var(--radius-md);
+    cursor: pointer; box-shadow: var(--shadow-gold);
+    transition: all 0.2s;
+  }
+  .btn-hero-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,158,11,0.45); }
+  .btn-hero-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; font-size: 15px; font-weight: 600;
+    background: rgba(255,255,255,0.06);
+    color: white; border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-hero-outline:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.35); }
+
+  /* Hero right: floating card */
+  .hero-card-wrap { animation: fadeInRight 0.8s 0.2s ease both; }
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-xl);
+    padding: 1.75rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero-card-title { font-size: 14px; color: #94A3B8; font-weight: 500; margin-bottom: 1rem; }
+  .mini-test {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .mini-q {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-md); padding: 12px 14px;
+    font-size: 13px; color: #CBD5E1; line-height: 1.5;
+    font-weight: 500;
+  }
+  .mini-opt {
+    display: flex; gap: 8px; align-items: center;
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.03);
+    color: #94A3B8; transition: all 0.15s;
+  }
+  .mini-opt:hover { background: rgba(37,99,235,0.15); border-color: rgba(37,99,235,0.4); color: #93C5FD; }
+  .mini-opt.correct { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: #6EE7B7; }
+  .mini-opt.wrong { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.3); color: #FCA5A5; }
+  .mini-opt-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+    color: #94A3B8;
+  }
+  .mini-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .mini-tag { font-size: 11px; color: #64748B; background: rgba(255,255,255,0.05); padding: 3px 10px; border-radius: var(--radius-full); }
+  .mini-neg { font-size: 12px; color: #FCA5A5; font-weight: 500; }
+
+  /* ─── STATS BAR ─── */
+  .stats-section {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    display: grid; grid-template-columns: repeat(4,1fr);
+  }
+  .stat-item {
+    padding: 2rem 1.5rem; text-align: center;
+    border-right: 1px solid var(--gray-200);
+    position: relative; overflow: hidden;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 3px; border-radius: 2px; opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-item:hover::after { opacity: 1; }
+  .stat-item:nth-child(1)::after { background: var(--royal); }
+  .stat-item:nth-child(2)::after { background: var(--gold); }
+  .stat-item:nth-child(3)::after { background: var(--success); }
+  .stat-item:nth-child(4)::after { background: #A855F7; }
+  .stat-icon { font-size: 28px; margin-bottom: 8px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 800; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num.c-blue { color: var(--royal); }
+  .stat-num.c-gold { color: var(--gold); }
+  .stat-num.c-green { color: var(--success); }
+  .stat-num.c-purple { color: #A855F7; }
+  .stat-label { font-size: 13px; color: var(--gray-500); font-weight: 500; }
+
+  /* ─── SECTIONS COMMON ─── */
+  .section { padding: 88px 1.5rem; }
+  .section-alt { background: var(--gray-50); }
+  .section-dark { background: var(--deep); }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--royal); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: inline-block; width: 20px; height: 2px;
+    background: var(--royal); border-radius: 1px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 40px); font-weight: 700;
+    color: var(--gray-900); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-title-dark { color: var(--white); }
+  .section-subtitle {
+    font-size: 17px; color: var(--gray-500); max-width: 520px; line-height: 1.75;
+  }
+  .section-subtitle-dark { color: #94A3B8; }
+  .section-header { margin-bottom: 3rem; }
+
+  /* ─── FEATURES ─── */
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+  .feature-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 28px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .feature-card:hover::before { opacity: 1; }
+  .fc-blue::before { background: linear-gradient(90deg, var(--royal), var(--royal-light)); }
+  .fc-gold::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .fc-green::before { background: linear-gradient(90deg, var(--success), var(--success-light)); }
+  .fc-purple::before { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+  .feature-icon-wrap {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 18px;
+  }
+  .fi-blue { background: rgba(37,99,235,0.1); color: var(--royal); }
+  .fi-gold { background: rgba(245,158,11,0.12); color: #D97706; }
+  .fi-green { background: rgba(16,185,129,0.1); color: #059669; }
+  .fi-purple { background: rgba(139,92,246,0.1); color: #7C3AED; }
+  .feature-card h3 { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 8px; }
+  .feature-card p { font-size: 14px; color: var(--gray-500); line-height: 1.7; }
+  .feature-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: var(--radius-full); margin-top: 14px;
+  }
+  .ft-blue { background: rgba(37,99,235,0.08); color: var(--royal); }
+  .ft-gold { background: rgba(245,158,11,0.12); color: #B45309; }
+  .ft-green { background: rgba(16,185,129,0.1); color: #047857; }
+  .ft-purple { background: rgba(139,92,246,0.1); color: #6D28D9; }
+
+  /* ─── SUBJECTS ─── */
+  .subjects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  @media (max-width: 900px) { .subjects-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 500px) { .subjects-grid { grid-template-columns: 1fr; } }
+  .subject-card {
+    background: var(--white); border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 24px;
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; color: inherit;
+  }
+  .subject-card:hover { border-color: var(--royal); box-shadow: 0 0 0 4px rgba(37,99,235,0.08); transform: translateY(-2px); }
+  .subject-icon-wrap {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .subject-info { flex: 1; }
+  .subject-info h3 { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+  .subject-info p { font-size: 13px; color: var(--gray-500); }
+  .subject-arrow { color: var(--gray-300); font-size: 20px; transition: color 0.2s; }
+  .subject-card:hover .subject-arrow { color: var(--royal); }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; position: relative; }
+  .steps-grid::before {
+    content: ''; position: absolute; top: 36px; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray-300), var(--gray-300), transparent);
+    z-index: 0;
+  }
+  @media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2,1fr); } .steps-grid::before { display: none; } }
+  @media (max-width: 500px) { .steps-grid { grid-template-columns: 1fr; } }
+  .step-card { text-align: center; position: relative; z-index: 1; }
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 24px; font-weight: 800;
+    color: var(--royal); margin: 0 auto 20px;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-card:hover .step-num { background: var(--royal); color: white; border-color: var(--royal); box-shadow: var(--shadow-blue); }
+  .step-card h3 { font-size: 16px; font-weight: 600; color: var(--gray-900); margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: var(--gray-500); line-height: 1.7; }
+
+  /* ─── DASHBOARD PREVIEW ─── */
+  .dashboard-container {
+    background: var(--gray-900); border-radius: var(--radius-xl);
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden; box-shadow: var(--shadow-lg);
+  }
+  .dash-topbar {
+    background: var(--gray-800); border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-dots { display: flex; gap: 6px; }
+  .dash-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dash-title-bar { font-size: 13px; color: #64748B; font-weight: 500; }
+  .dash-body { display: grid; grid-template-columns: 220px 1fr; min-height: 500px; }
+  .dash-sidebar {
+    background: rgba(0,0,0,0.2); border-right: 1px solid rgba(255,255,255,0.05);
+    padding: 20px 12px;
+  }
+  .dash-user-mini {
+    display: flex; align-items: center; gap: 10px; padding: 10px 8px; margin-bottom: 20px;
+  }
+  .dash-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), #7C3AED);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white;
+  }
+  .dash-user-info span:first-child { display: block; font-size: 13px; font-weight: 600; color: white; }
+  .dash-user-info span:last-child { font-size: 11px; color: #64748B; }
+  .dash-nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+    border-radius: var(--radius-sm); font-size: 13px; color: #64748B;
+    cursor: pointer; transition: all 0.15s; margin-bottom: 2px;
+  }
+  .dash-nav-item:hover, .dash-nav-item.active { background: rgba(37,99,235,0.15); color: #93C5FD; }
+  .dash-nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .dash-content { padding: 20px; overflow: hidden; }
+  .dash-greeting { font-size: 18px; font-weight: 700; color: white; margin-bottom: 4px; font-family: var(--font-display); }
+  .dash-subtext { font-size: 13px; color: #64748B; margin-bottom: 20px; }
+  .dash-stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 20px; }
+  .ds-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-md); padding: 14px;
+  }
+  .ds-label { font-size: 11px; color: #64748B; font-weight: 500; margin-bottom: 6px; }
+  .ds-val { font-size: 24px; font-weight: 800; font-family: var(--font-display); line-height: 1; margin-bottom: 4px; }
+  .ds-val.bl { color: #60A5FA; }
+  .ds-val.gr { color: #34D399; }
+  .ds-val.go { color: var(--gold); }
+  .ds-val.pu { color: #A78BFA; }
+  .ds-trend { font-size: 11px; color: #34D399; }
+  .dash-lower { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; }
+  .dl-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-md); padding: 14px;
+  }
+  .dl-title { font-size: 13px; font-weight: 600; color: #94A3B8; margin-bottom: 14px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-row-head { display: flex; justify-content: space-between; font-size: 12px; color: #64748B; margin-bottom: 5px; }
+  .bar-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .test-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12px;
+  }
+  .test-item:last-child { border-bottom: none; }
+  .test-name { color: #94A3B8; }
+  .test-score { font-weight: 600; }
+  .score-pass { color: #34D399; }
+  .score-warn { color: var(--gold); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .testimonials-grid { grid-template-columns: 1fr; } }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg); padding: 28px;
+    transition: all 0.3s; position: relative;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .testi-stars { color: var(--gold); font-size: 15px; margin-bottom: 14px; }
+  .testi-quote { font-size: 14px; color: var(--gray-600); line-height: 1.8; margin-bottom: 20px; }
+  .testi-quote::before { content: '"'; font-size: 40px; color: var(--gray-200); font-family: Georgia, serif; line-height: 0; vertical-align: -12px; margin-right: 4px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-av {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .testi-role { font-size: 12px; color: var(--gray-500); }
+  .testi-badge {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 11px; padding: 3px 10px; border-radius: var(--radius-full);
+    font-weight: 600;
+  }
+
+  /* ─── PRICING ─── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; max-width: 420px; } }
+  .plan-card {
+    background: var(--white); border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-xl); padding: 32px 28px;
+    transition: all 0.3s;
+  }
+  .plan-card:hover { box-shadow: var(--shadow-md); }
+  .plan-card.plan-featured {
+    border-color: var(--royal); border-width: 2px;
+    box-shadow: var(--shadow-blue);
+    transform: scale(1.03);
+    position: relative; overflow: visible;
+  }
+  .plan-popular {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    color: white; font-size: 11px; font-weight: 700; padding: 5px 18px;
+    border-radius: var(--radius-full); white-space: nowrap;
+    box-shadow: var(--shadow-blue);
+  }
+  .plan-name { font-size: 14px; font-weight: 600; color: var(--gray-500); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .plan-price { font-family: var(--font-display); font-size: 44px; font-weight: 800; color: var(--gray-900); line-height: 1; margin-bottom: 6px; }
+  .plan-price sub { font-size: 16px; font-weight: 500; vertical-align: super; }
+  .plan-price sup { font-size: 14px; font-weight: 500; color: var(--gray-400); }
+  .plan-period { font-size: 13px; color: var(--gray-400); margin-bottom: 24px; }
+  .plan-divider { height: 1px; background: var(--gray-200); margin-bottom: 20px; }
+  .plan-features-list { list-style: none; margin-bottom: 28px; }
+  .plan-features-list li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--gray-600); padding: 7px 0;
+  }
+  .pf-check { color: var(--success); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .pf-x { color: var(--gray-300); font-size: 16px; flex-shrink: 0; }
+  .plan-btn {
+    width: 100%; padding: 13px; border-radius: var(--radius-md);
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .plan-btn-outline {
+    background: transparent; color: var(--gray-700);
+    border: 1.5px solid var(--gray-300);
+  }
+  .plan-btn-outline:hover { border-color: var(--royal); color: var(--royal); }
+  .plan-btn-solid {
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    color: white; border: none; box-shadow: var(--shadow-blue);
+  }
+  .plan-btn-solid:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(37,99,235,0.4); }
+  .plan-save-badge {
+    display: inline-block; background: rgba(16,185,129,0.1); color: #059669;
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-full);
+    margin-left: 8px;
+  }
+
+  /* ─── NEGATIVE MARKING CALLOUT ─── */
+  .callout-box {
+    background: linear-gradient(135deg, rgba(239,68,68,0.06), rgba(245,158,11,0.06));
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: var(--radius-lg); padding: 24px 28px;
+    display: flex; align-items: center; gap: 20px;
+    margin-top: 2.5rem;
+  }
+  .callout-icon {
+    width: 52px; height: 52px; border-radius: var(--radius-md);
+    background: rgba(239,68,68,0.1); color: var(--danger);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .callout-content h4 { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+  .callout-content p { font-size: 14px; color: var(--gray-500); line-height: 1.6; }
+
+  /* ─── CTA BANNER ─── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--deep) 0%, #1E3A5F 50%, #0C2D6B 100%);
+    padding: 80px 1.5rem; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(37,99,235,0.2), transparent);
+  }
+  .cta-inner { max-width: 700px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .cta-inner h2 {
+    font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800; color: white; margin-bottom: 16px; line-height: 1.2;
+  }
+  .cta-inner p { font-size: 17px; color: #94A3B8; margin-bottom: 2rem; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep); color: #94A3B8;
+    padding: 60px 1.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .footer-top { grid-template-columns: 1fr; } }
+  .footer-brand-col .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 20px; font-weight: 700;
+    color: white; margin-bottom: 14px; text-decoration: none;
+  }
+  .footer-brand-col p { font-size: 14px; line-height: 1.75; max-width: 280px; }
+  .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #64748B; text-decoration: none; font-size: 14px;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .social-btn:hover { background: var(--royal); color: white; border-color: var(--royal); }
+  .footer-col h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 16px; }
+  .footer-col a {
+    display: block; font-size: 14px; color: #64748B;
+    margin-bottom: 10px; text-decoration: none; transition: color 0.15s;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 20px 0; margin-top: 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  }
+  .footer-bottom p { font-size: 13px; }
+  .footer-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .foot-chip {
+    font-size: 11px; padding: 4px 12px; border-radius: var(--radius-full);
+    border: 1px solid rgba(255,255,255,0.1); color: #64748B;
+  }
+  .foot-chip.ssl { border-color: rgba(16,185,129,0.3); color: #34D399; }
+  .foot-chip.pay { border-color: rgba(245,158,11,0.3); color: var(--gold); }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 999;
+    background: var(--white); border-bottom: 1px solid var(--gray-200);
+    padding: 1rem 1.5rem; box-shadow: var(--shadow-lg);
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    display: block; padding: 10px 12px; font-size: 15px;
+    color: var(--gray-700); text-decoration: none; border-radius: var(--radius-sm);
+    font-weight: 500;
+  }
+  .mobile-menu a:hover { background: var(--gray-50); color: var(--royal); }
+  .mobile-menu-divider { height: 1px; background: var(--gray-200); margin: 6px 0; }
+  .mobile-menu .btn-nav-register { width: 100%; text-align: center; border-radius: var(--radius-md); padding: 12px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-card-wrap { order: -1; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .dash-body { grid-template-columns: 1fr; }
+    .dash-sidebar { display: none; }
+    .dash-stats-row { grid-template-columns: repeat(2,1fr); }
+    .dash-lower { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .pricing-grid { margin: 0 auto; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    .callout-box { flex-direction: column; text-align: center; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(32px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(28px); transition: all 0.6s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── DARK MODE ─── */
+  @media (prefers-color-scheme: dark) {
+    body { background: #0F172A; color: #CBD5E1; }
+    nav { background: rgba(15,23,42,0.95); border-color: rgba(255,255,255,0.08); }
+    .nav-brand { color: white; }
+    .nav-links a { color: #94A3B8; }
+    .nav-links a:hover { background: rgba(37,99,235,0.12); }
+    .btn-nav-login { border-color: rgba(255,255,255,0.12); color: #94A3B8; }
+    .stats-section { background: var(--gray-800); border-color: rgba(255,255,255,0.07); }
+    .stat-item { border-color: rgba(255,255,255,0.07); }
+    .stat-num.c-blue, .stat-num.c-gold, .stat-num.c-green, .stat-num.c-purple { }
+    .section-alt { background: #0d1526; }
+    .feature-card { background: #1E293B; border-color: rgba(255,255,255,0.08); }
+    .feature-card h3 { color: white; }
+    .subject-card { background: #1E293B; border-color: rgba(255,255,255,0.08); }
+    .subject-info h3 { color: white; }
+    .step-num { background: #1E293B; border-color: rgba(255,255,255,0.1); }
+    .section-title { color: white; }
+    .testi-card { background: #1E293B; border-color: rgba(255,255,255,0.08); }
+    .testi-name { color: white; }
+    .plan-card { background: #1E293B; border-color: rgba(255,255,255,0.1); }
+    .plan-price { color: white; }
+    .plan-divider { background: rgba(255,255,255,0.08); }
+    .plan-features-list li { color: #94A3B8; }
+    .plan-btn-outline { color: #94A3B8; border-color: rgba(255,255,255,0.15); }
+    .callout-content h4 { color: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="brand-text">ExamPrep<span>Pro</span><span class="brand-dot"></span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-login" onclick="alert('Login coming soon!')">Login</button>
+      <button class="btn-nav-register" onclick="alert('Register coming soon!')">Register Free</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMenu()">Features</a>
+  <a href="#subjects" onclick="closeMenu()">Subjects</a>
+  <a href="#dashboard" onclick="closeMenu()">Dashboard</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <div class="mobile-menu-divider"></div>
+  <button class="btn-nav-register">Register Free</button>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-pulse"></span>
+        Pakistan's #1 Exam Prep Platform
+      </div>
+      <h1>
+        Prepare for <span class="hero-blue">FPSC, PPSC, NTS</span> &
+        Competitive Exams with <span class="hero-gold">Confidence</span>
+      </h1>
+      <p class="hero-desc">
+        Access 50,000+ verified MCQs from 2002–2026, AI-generated custom papers,
+        timed mock tests with FPSC-style negative marking, and real-time analytics —
+        all in one platform.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Start Free Test
+        </button>
+        <button class="btn-hero-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l2 6h10l2-6H5zm0 0L3 2M19 4l2-2M8 10l-3 10h14L16 10"/></svg>
+          Go Premium
+        </button>
+        <button class="btn-hero-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Register Free
+        </button>
+      </div>
+    </div>
+    <div class="hero-card-wrap">
+      <div class="hero-card">
+        <div class="hero-card-title">📝 Live Mock Test Preview — PPSC 2024</div>
+        <div class="mini-test">
+          <div class="mini-q">Q. The founder of the All India Muslim League in 1906 was:</div>
+          <div class="mini-opt" onclick="selectAnswer(this,'wrong')">
+            <div class="mini-opt-dot">A</div> Quaid-e-Azam Muhammad Ali Jinnah
+          </div>
+          <div class="mini-opt" onclick="selectAnswer(this,'wrong')">
+            <div class="mini-opt-dot">B</div> Allama Muhammad Iqbal
+          </div>
+          <div class="mini-opt" onclick="selectAnswer(this,'correct')">
+            <div class="mini-opt-dot">C</div> Nawab Salimullah Khan
+          </div>
+          <div class="mini-opt" onclick="selectAnswer(this,'wrong')">
+            <div class="mini-opt-dot">D</div> Sir Syed Ahmad Khan
+          </div>
+        </div>
+        <div class="mini-meta">
+          <span class="mini-tag">Pakistan Affairs</span>
+          <span class="mini-neg">Wrong = −0.25 marks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STATS BAR ═══════ -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-icon">📚</div>
+      <div class="stat-num c-blue" id="stat-mcq">0</div>
+      <div class="stat-label">Total MCQs (2002–2026)</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">📖</div>
+      <div class="stat-num c-gold" id="stat-subj">0</div>
+      <div class="stat-label">Subjects Covered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">🗂️</div>
+      <div class="stat-num c-green" id="stat-papers">0</div>
+      <div class="stat-label">Past Papers</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-num c-purple" id="stat-students">0</div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FEATURES ═══════ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Why Choose ExamPrep Pro</div>
+      <h2 class="section-title">Everything you need to ace your exam</h2>
+      <p class="section-subtitle">The most comprehensive, AI-powered exam preparation platform for all major Pakistani competitive exams.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fc-blue reveal">
+        <div class="feature-icon-wrap fi-blue">📊</div>
+        <h3>MCQ Bank (2002–2026)</h3>
+        <p>50,000+ verified MCQs from FPSC, PPSC, NTS, CSS, PMS, and all provincial services exams across 24 years.</p>
+        <span class="feature-tag ft-blue">50,000+ Questions</span>
+      </div>
+      <div class="feature-card fc-gold reveal">
+        <div class="feature-icon-wrap fi-gold">🤖</div>
+        <h3>AI Paper Generator</h3>
+        <p>Generate custom exam papers by subject, difficulty level, year range, and topic — powered by advanced AI that learns from past patterns.</p>
+        <span class="feature-tag ft-gold">AI Powered</span>
+      </div>
+      <div class="feature-card fc-green reveal">
+        <div class="feature-icon-wrap fi-green">⏱️</div>
+        <h3>Online Mock Tests</h3>
+        <p>Timed mock tests replicating the real exam environment with FPSC-style negative marking (−0.25), auto-scoring, and instant results.</p>
+        <span class="feature-tag ft-green">Real Exam Feel</span>
+      </div>
+      <div class="feature-card fc-purple reveal">
+        <div class="feature-icon-wrap fi-purple">📈</div>
+        <h3>Performance Analytics</h3>
+        <p>Subject-wise breakdown, weak area detection, topic heatmaps, and monthly progress charts to guide your study plan.</p>
+        <span class="feature-tag ft-purple">Smart Insights</span>
+      </div>
+      <div class="feature-card fc-gold reveal">
+        <div class="feature-icon-wrap fi-gold">👑</div>
+        <h3>Premium Membership</h3>
+        <p>Unlimited access to all content, device control, admin dashboard, priority support, and exclusive exam strategy guides.</p>
+        <span class="feature-tag ft-gold">Premium Access</span>
+      </div>
+      <div class="feature-card fc-blue reveal">
+        <div class="feature-icon-wrap fi-blue">📱</div>
+        <h3>Multi-Device Support</h3>
+        <p>Seamlessly switch between mobile, tablet, and desktop. JWT-secured sessions with per-device management from your dashboard.</p>
+        <span class="feature-tag ft-blue">All Devices</span>
+      </div>
+    </div>
+
+    <div class="callout-box reveal">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-content">
+        <h4>FPSC-Style Negative Marking System Included</h4>
+        <p>Every mock test uses official FPSC negative marking: <strong>+1</strong> for correct answer, <strong>−0.25</strong> for wrong answer, and <strong>0</strong> for skipped. Train exactly how you'll be tested. Results include your raw score, adjusted score, and attempted vs skipped breakdown.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SUBJECTS ═══════ -->
+<section class="section section-alt" id="subjects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Browse the Library</div>
+      <h2 class="section-title">Popular subjects</h2>
+      <p class="section-subtitle">Tap any subject to start practicing. All topics are regularly updated with the latest papers.</p>
+    </div>
+    <div class="subjects-grid">
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(37,99,235,0.1);color:#2563EB">💻</div>
+        <div class="subject-info"><h3>Computer Science</h3><p>8,400+ MCQs · 22 topics</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(16,185,129,0.1);color:#059669">📝</div>
+        <div class="subject-info"><h3>English</h3><p>7,200+ MCQs · Grammar, Vocab</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(245,158,11,0.12);color:#D97706">🔢</div>
+        <div class="subject-info"><h3>Mathematics</h3><p>6,500+ MCQs · 18 topics</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(139,92,246,0.1);color:#7C3AED">🇵🇰</div>
+        <div class="subject-info"><h3>Pakistan Affairs</h3><p>5,800+ MCQs · History, Govt</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(239,68,68,0.08);color:#DC2626">🌍</div>
+        <div class="subject-info"><h3>General Knowledge</h3><p>9,100+ MCQs · All topics</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(14,165,233,0.1);color:#0284C7">📰</div>
+        <div class="subject-info"><h3>Current Affairs</h3><p>4,300+ MCQs · 2024–2026</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(245,158,11,0.12);color:#D97706">⚖️</div>
+        <div class="subject-info"><h3>Law & Constitution</h3><p>3,900+ MCQs · Articles, Acts</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(16,185,129,0.1);color:#059669">🏥</div>
+        <div class="subject-info"><h3>Medical / Biology</h3><p>5,100+ MCQs · PPSC Medical</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+      <a href="#" class="subject-card reveal">
+        <div class="subject-icon-wrap" style="background:rgba(37,99,235,0.1);color:#2563EB">🔬</div>
+        <div class="subject-info"><h3>Physics & Chemistry</h3><p>4,600+ MCQs · Sciences</p></div>
+        <div class="subject-arrow">›</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HOW IT WORKS ═══════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;">Simple Process</div>
+      <h2 class="section-title" style="text-align:center;">Start preparing in minutes</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Create Account</h3>
+        <p>Register free in 30 seconds. No credit card needed to get started with 100 MCQs daily.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3>Choose Your Exam</h3>
+        <p>Select from FPSC, PPSC, NTS, CSS, PMS, or any provincial service exam with dedicated content.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3>Practice & Test</h3>
+        <p>Solve MCQs, take timed mock tests, generate AI papers, and track your accuracy daily.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">4</div>
+        <h3>Analyze & Improve</h3>
+        <p>Use performance analytics to identify weak topics and focus your preparation where it matters most.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DASHBOARD PREVIEW ═══════ -->
+<section class="section section-alt" id="dashboard">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Student Dashboard</div>
+      <h2 class="section-title">Track every step of your progress</h2>
+      <p class="section-subtitle">A clean, data-rich dashboard that shows exactly where you stand and what to focus on next.</p>
+    </div>
+    <div class="dashboard-container reveal">
+      <div class="dash-topbar">
+        <div class="dash-dots">
+          <div class="dash-dot" style="background:#EF4444"></div>
+          <div class="dash-dot" style="background:#F59E0B"></div>
+          <div class="dash-dot" style="background:#10B981"></div>
+        </div>
+        <div class="dash-title-bar">ExamPrep Pro — Student Dashboard</div>
+        <div style="font-size:12px;color:#64748B;">Pro Member ✓</div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-sidebar">
+          <div class="dash-user-mini">
+            <div class="dash-avatar">AK</div>
+            <div class="dash-user-info">
+              <span>Ahmed Khan</span>
+              <span>Pro Member</span>
+            </div>
+          </div>
+          <div class="dash-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </div>
+          <div class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Mock Tests
+          </div>
+          <div class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Analytics
+          </div>
+          <div class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Past Papers
+          </div>
+          <div class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+            Devices
+          </div>
+          <div class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            Account
+          </div>
+        </div>
+        <div class="dash-content">
+          <div class="dash-greeting">Welcome back, Ahmed 👋</div>
+          <div class="dash-subtext">Your PPSC exam is in 45 days. Stay consistent!</div>
+          <div class="dash-stats-row">
+            <div class="ds-card">
+              <div class="ds-label">Tests Taken</div>
+              <div class="ds-val bl">142</div>
+              <div class="ds-trend">↑ 12 this week</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-label">Avg. Score</div>
+              <div class="ds-val gr">74%</div>
+              <div class="ds-trend">↑ 6% vs last month</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-label">MCQs Solved</div>
+              <div class="ds-val go">8,340</div>
+              <div class="ds-trend">↑ 410 this week</div>
+            </div>
+            <div class="ds-card">
+              <div class="ds-label">Study Streak</div>
+              <div class="ds-val pu">18d 🔥</div>
+              <div class="ds-trend">Personal best!</div>
+            </div>
+          </div>
+          <div class="dash-lower">
+            <div class="dl-card">
+              <div class="dl-title">Subject-wise accuracy</div>
+              <div class="bar-row"><div class="bar-row-head"><span>Pakistan Affairs</span><span style="color:white">88%</span></div><div class="bar-track"><div class="bar-fill" style="width:88%;background:#10B981"></div></div></div>
+              <div class="bar-row"><div class="bar-row-head"><span>Computer Science</span><span style="color:white">82%</span></div><div class="bar-track"><div class="bar-fill" style="width:82%;background:#2563EB"></div></div></div>
+              <div class="bar-row"><div class="bar-row-head"><span>English</span><span style="color:white">74%</span></div><div class="bar-track"><div class="bar-fill" style="width:74%;background:#F59E0B"></div></div></div>
+              <div class="bar-row"><div class="bar-row-head"><span>Mathematics</span><span style="color:white">68%</span></div><div class="bar-track"><div class="bar-fill" style="width:68%;background:#8B5CF6"></div></div></div>
+              <div class="bar-row"><div class="bar-row-head"><span>General Knowledge</span><span style="color:white">71%</span></div><div class="bar-track"><div class="bar-fill" style="width:71%;background:#14B8A6"></div></div></div>
+            </div>
+            <div class="dl-card">
+              <div class="dl-title">Recent test history</div>
+              <div class="test-item"><span class="test-name">PPSC Mock #14</span><span class="test-score score-pass">76% ✓</span></div>
+              <div class="test-item"><span class="test-name">English Grammar</span><span class="test-score score-pass">82% ✓</span></div>
+              <div class="test-item"><span class="test-name">Current Affairs</span><span class="test-score score-warn">61% ⚠</span></div>
+              <div class="test-item"><span class="test-name">Pak Affairs Full</span><span class="test-score score-pass">89% ✓</span></div>
+              <div class="test-item"><span class="test-name">Math Quantitative</span><span class="test-score score-warn">58% ⚠</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center">Student Reviews</div>
+      <h2 class="section-title" style="text-align:center">Trusted by 1.2 lakh students across Pakistan</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <span class="testi-badge" style="background:rgba(37,99,235,0.08);color:#2563EB">CSS 2025</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Cleared FPSC CSS on my first attempt. The AI paper generator was a game changer — it predicted 70% of my actual exam questions.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)">AK</div>
+          <div><div class="testi-name">Ahmed Khan</div><div class="testi-role">CSS 2025 Qualifier, Lahore</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <span class="testi-badge" style="background:rgba(16,185,129,0.1);color:#059669">PPSC</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Performance analytics showed exactly where I was weak. I improved from 45% to 82% in three months with focused practice.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#10B981,#047857)">SA</div>
+          <div><div class="testi-name">Sana Akhtar</div><div class="testi-role">PPSC Position Holder, Karachi</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <span class="testi-badge" style="background:rgba(245,158,11,0.1);color:#B45309">NTS</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Best MCQ platform in Pakistan. The 2002–2026 past papers collection is unmatched. The premium plan is absolutely worth it.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#F59E0B,#D97706)">UR</div>
+          <div><div class="testi-name">Usman Raza</div><div class="testi-role">NTS Qualified 2024, Islamabad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRICING ═══════ -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-eyebrow" style="justify-content:center">Simple Pricing</div>
+      <h2 class="section-title" style="text-align:center">Plans for every student</h2>
+      <p class="section-subtitle" style="margin:0 auto;text-align:center">All plans include negative marking, mock tests, and progress analytics. No hidden fees.</p>
+    </div>
+    <div class="pricing-grid reveal" style="max-width:860px;margin:0 auto">
+      <div class="plan-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><sub>Rs</sub>0</div>
+        <div class="plan-period">forever free</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features-list">
+          <li><span class="pf-check">✓</span> 100 MCQs per day</li>
+          <li><span class="pf-check">✓</span> 3 mock tests / month</li>
+          <li><span class="pf-check">✓</span> Basic analytics</li>
+          <li><span class="pf-check">✓</span> 1 device only</li>
+          <li><span class="pf-x">✕</span> <span style="opacity:0.4">AI Paper Generator</span></li>
+          <li><span class="pf-x">✕</span> <span style="opacity:0.4">Unlimited tests</span></li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="alert('Sign up for free!')">Get Started Free</button>
+      </div>
+      <div class="plan-card plan-featured">
+        <div class="plan-popular">⭐ Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><sub>Rs</sub>499<sup>/mo</sup></div>
+        <div class="plan-period">billed monthly via JazzCash / Easypaisa</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features-list">
+          <li><span class="pf-check">✓</span> Unlimited MCQs</li>
+          <li><span class="pf-check">✓</span> Unlimited mock tests</li>
+          <li><span class="pf-check">✓</span> AI Paper Generator</li>
+          <li><span class="pf-check">✓</span> Advanced analytics</li>
+          <li><span class="pf-check">✓</span> Up to 2 devices</li>
+          <li><span class="pf-check">✓</span> Priority support</li>
+        </ul>
+        <button class="plan-btn plan-btn-solid" onclick="alert('Starting Pro plan!')">Start Pro — Rs 499/mo</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Annual <span class="plan-save-badge">Save 33%</span></div>
+        <div class="plan-price"><sub>Rs</sub>3,999<sup>/yr</sup></div>
+        <div class="plan-period">Rs 333/mo effectively</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features-list">
+          <li><span class="pf-check">✓</span> Everything in Pro</li>
+          <li><span class="pf-check">✓</span> Up to 3 devices</li>
+          <li><span class="pf-check">✓</span> Download papers PDF</li>
+          <li><span class="pf-check">✓</span> Offline mode</li>
+          <li><span class="pf-check">✓</span> Admin dashboard</li>
+          <li><span class="pf-check">✓</span> Early access features</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="alert('Annual plan selected!')">Get Annual Plan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA BANNER ═══════ -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2>Ready to crack your exam?<br>Start preparing today.</h2>
+    <p>Join 1.2 lakh students who trust ExamPrep Pro for FPSC, PPSC, NTS, and CSS preparation.</p>
+    <div class="cta-actions">
+      <button class="btn-hero-primary" onclick="alert('Starting free test!')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Start Free Test Now
+      </button>
+      <button class="btn-hero-outline" onclick="alert('Registering!')">Create Free Account</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="#" class="footer-logo">
+          <div class="brand-icon" style="width:32px;height:32px">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;fill:white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          ExamPrep Pro
+        </a>
+        <p>Pakistan's most comprehensive exam preparation platform for FPSC, PPSC, NTS, CSS, PMS, and all provincial service exams. Trusted by 1.2 lakh students nationwide.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#" title="Facebook">f</a>
+          <a class="social-btn" href="#" title="Twitter/X">𝕏</a>
+          <a class="social-btn" href="#" title="YouTube">▶</a>
+          <a class="social-btn" href="#" title="WhatsApp">W</a>
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#">MCQ Bank</a>
+        <a href="#">Past Papers</a>
+        <a href="#">Mock Tests</a>
+        <a href="#">AI Generator</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Exams</h4>
+        <a href="#">FPSC</a>
+        <a href="#">PPSC</a>
+        <a href="#">NTS</a>
+        <a href="#">CSS / PMS</a>
+        <a href="#">SPSC / KPPSC</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ExamPrep Pro. All rights reserved. Built in Pakistan 🇵🇰</p>
+      <div class="footer-chips">
+        <span class="foot-chip ssl">🔒 SSL Secured</span>
+        <span class="foot-chip" style="border-color:rgba(37,99,235,0.3);color:#60A5FA">🔑 JWT Auth</span>
+        <span class="foot-chip pay">💳 JazzCash · Easypaisa</span>
+        <span class="foot-chip" style="border-color:rgba(139,92,246,0.3);color:#A78BFA">🤖 AI Powered</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Scroll-based nav ── */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  /* ── Mobile menu ── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  /* ── MCQ Answer interaction ── */
+  function selectAnswer(el, type) {
+    const parent = el.closest('.mini-test');
+    parent.querySelectorAll('.mini-opt').forEach(opt => {
+      opt.classList.remove('correct','wrong');
+      opt.style.pointerEvents = 'none';
+    });
+    el.classList.add(type);
+    if (type === 'wrong') {
+      const correct = parent.querySelectorAll('.mini-opt')[2];
+      correct.classList.add('correct');
+    }
+  }
+
+  /* ── Counter animation ── */
+  function animateCount(el, target, suffix, duration) {
+    let start = 0;
+    const increment = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + increment, target);
+      const val = Math.round(start);
+      el.textContent = val >= 1000 ? (val >= 100000 ? (val/100000).toFixed(1) + 'L' : val.toLocaleString()) : val;
+      if (type === 'students') el.textContent = (Math.round(start)/100000).toFixed(1) + 'L+';
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  function runCounters() {
+    const mcq = document.getElementById('stat-mcq');
+    const subj = document.getElementById('stat-subj');
+    const papers = document.getElementById('stat-papers');
+    const students = document.getElementById('stat-students');
+
+    function counter(el, end, formatter, dur) {
+      let s = 0;
+      const step = end / (dur / 16);
+      const t = setInterval(() => {
+        s = Math.min(s + step, end);
+        el.textContent = formatter(Math.round(s));
+        if (s >= end) clearInterval(t);
+      }, 16);
+    }
+    counter(mcq, 50000, v => v >= 1000 ? (v/1000).toFixed(0) + 'K+' : v, 1500);
+    counter(subj, 24, v => v, 900);
+    counter(papers, 1800, v => v >= 1000 ? (v/1000).toFixed(1) + 'K+' : v + '+', 1100);
+    counter(students, 120000, v => (v/100000).toFixed(1) + 'L+', 1800);
+  }
+
+  /* ── Intersection Observer for reveals + counters ── */
+  let countersRan = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.closest('.stats-section') && !countersRan) {
+          countersRan = true;
+          runCounters();
+        }
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4 * 0.08) + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
